@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WA Diretto">
+<meta name="theme-color" content="#25D366">
+<title>WhatsApp Diretto</title>
+
+<!-- Inline SVG icon as data URI for apple-touch-icon -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2325D366'/%3E%3Cpath d='M96 28C58.8 28 28 58.8 28 96c0 13 3.7 25.2 10.1 35.6L28 164l33.5-9.8A68 68 0 0 0 96 164c37.2 0 68-30.8 68-68S133.2 28 96 28zm33.8 93.8c-1.6 4.5-9.4 8.6-12.9 9.1-3.3.5-7.4.7-11.9-.8-2.7-.9-6.3-2.1-10.8-4-18.9-8.1-31.3-27.1-32.2-28.4-.9-1.3-7.4-9.8-7.4-18.7s4.6-13.3 6.4-15.1c1.7-1.8 3.7-2.2 4.9-2.2s2.4.1 3.5.1c1.1.1 2.7-.4 4.2 3.2 1.6 3.7 5.5 13.6 6 14.6.5 1 .8 2.2.1 3.5-.7 1.3-1 2.1-2 3.2-1 1.1-2.1 2.5-3 3.4-1 1-.2 2 .9 3.9 1.1 1.9 5 8.3 10.8 13.5 7.4 6.6 13.6 8.6 15.5 9.6 1.9.9 3 .8 4.1-.5 1.1-1.3 4.8-5.6 6.1-7.5 1.3-1.9 2.6-1.6 4.4-1 1.7.6 11.3 5.3 13.2 6.3 1.9.9 3.1 1.4 3.6 2.2.4.7.4 4.5-1.5 9.6z' fill='white'/%3E%3C/svg%3E">
+
+<script>
+// Inline manifest as blob
+const manifest = {
+  name: "WhatsApp Diretto",
+  short_name: "WA Diretto",
+  description: "Apri chat WhatsApp senza salvare il contatto",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#25D366",
+  theme_color: "#25D366",
+  orientation: "portrait",
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%2325D366'/%3E%3Cpath d='M96 28C58.8 28 28 58.8 28 96c0 13 3.7 25.2 10.1 35.6L28 164l33.5-9.8A68 68 0 0 0 96 164c37.2 0 68-30.8 68-68S133.2 28 96 28zm33.8 93.8c-1.6 4.5-9.4 8.6-12.9 9.1-3.3.5-7.4.7-11.9-.8-2.7-.9-6.3-2.1-10.8-4-18.9-8.1-31.3-27.1-32.2-28.4-.9-1.3-7.4-9.8-7.4-18.7s4.6-13.3 6.4-15.1c1.7-1.8 3.7-2.2 4.9-2.2s2.4.1 3.5.1c1.1.1 2.7-.4 4.2 3.2 1.6 3.7 5.5 13.6 6 14.6.5 1 .8 2.2.1 3.5-.7 1.3-1 2.1-2 3.2-1 1.1-2.1 2.5-3 3.4-1 1-.2 2 .9 3.9 1.1 1.9 5 8.3 10.8 13.5 7.4 6.6 13.6 8.6 15.5 9.6 1.9.9 3 .8 4.1-.5 1.1-1.3 4.8-5.6 6.1-7.5 1.3-1.9 2.6-1.6 4.4-1 1.7.6 11.3 5.3 13.2 6.3 1.9.9 3.1 1.4 3.6 2.2.4.7.4 4.5-1.5 9.6z' fill='white'/%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.write('<link rel="manifest" href="' + manifestURL + '">');
+</script>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --green: #25D366;
+  --green-dark: #128C7E;
+  --green-light: #DCF8C6;
+  --bg: #f0f2f5;
+  --card: #ffffff;
+  --text: #111b21;
+  --muted: #667781;
+  --border: #e9edef;
+  --radius: 12px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.top-bar {
+  background: var(--green-dark);
+  color: white;
+  padding: 52px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-bar svg { width: 28px; height: 28px; flex-shrink: 0; }
+.top-bar h1 { font-size: 20px; font-weight: 600; }
+.top-bar p { font-size: 13px; opacity: .8; margin-top: 1px; }
+
+.content {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+
+.field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 8px;
+}
+
+.phone-row { display: flex; gap: 8px; }
+
+select, input, textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fafafa;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .2s;
+}
+select { width: 118px; flex-shrink: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23667781' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+select:focus, input:focus, textarea:focus { border-color: var(--green); background: #fff; }
+textarea { resize: none; min-height: 90px; line-height: 1.5; }
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background .15s, transform .1s;
+  -webkit-appearance: none;
+}
+.btn:active { background: #1da851; transform: scale(0.98); }
+.btn svg { width: 20px; height: 20px; }
+
+.error {
+  display: none;
+  background: #fff0f0;
+  color: #c00;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #c00;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 4px 4px 8px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  background: #fafafa;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background .15s;
+  border: 1px solid var(--border);
+}
+.history-item:active { background: var(--green-light); }
+.history-num { font-size: 15px; font-weight: 500; color: var(--text); }
+.history-arrow { font-size: 18px; color: var(--green); }
+.history-del { font-size: 20px; color: #ccc; padding: 0 4px; cursor: pointer; }
+
+.no-history { text-align: center; color: var(--muted); font-size: 14px; padding: 12px 0; }
+
+.install-banner {
+  display: none;
+  background: var(--green-dark);
+  color: white;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+  align-items: center;
+  gap: 12px;
+}
+.install-banner svg { width: 24px; height: 24px; flex-shrink: 0; }
+.install-banner strong { display: block; font-size: 15px; }
+.install-banner span { opacity: .85; font-size: 13px; }
+
+.footer { text-align: center; font-size: 12px; color: var(--muted); padding: 8px 16px 24px; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <svg viewBox="0 0 28 28" fill="none">
+    <path d="M14 3C7.92 3 3 7.92 3 14c0 2.08.57 4.02 1.56 5.68L3 25l5.52-1.53A10.96 10.96 0 0 0 14 25c6.08 0 11-4.92 11-11S20.08 3 14 3zm5.5 15.3c-.26.72-1.5 1.38-2.06 1.46-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-5-4.34-5.15-4.54-.15-.2-1.18-1.57-1.18-3s.74-2.13 1.02-2.42c.27-.29.58-.36.77-.36.2 0 .39.01.56.02.18.01.43-.07.67.52.26.6.88 2.17.96 2.33.08.16.13.34.03.55-.1.21-.16.34-.31.52-.16.18-.33.41-.47.55-.16.15-.32.32-.14.62.18.3.8 1.33 1.72 2.16 1.18 1.05 2.18 1.38 2.48 1.54.3.15.48.13.66-.08.18-.21.77-.9.98-1.21.21-.31.42-.26.7-.16.28.1 1.8.85 2.1 1.01.3.15.5.22.58.35.07.12.07.72-.2 1.44z" fill="white"/>
+  </svg>
+  <div>
+    <h1>WhatsApp Diretto</h1>
+    <p>Scrivi senza salvare il contatto</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- Install banner (shown if installable) -->
+  <div class="install-banner" id="installBanner" onclick="installPWA()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v13M8 11l4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+    </svg>
+    <div>
+      <strong>Aggiungi alla Home</strong>
+      <span>Tocca per installare come app</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field-label">Numero di telefono</div>
+    <div class="phone-row">
+      <select id="prefix">
+        <option value="39">🇮🇹 +39</option>
+        <option value="1">🇺🇸 +1</option>
+        <option value="44">🇬🇧 +44</option>
+        <option value="49">🇩🇪 +49</option>
+        <option value="33">🇫🇷 +33</option>
+        <option value="34">🇪🇸 +34</option>
+        <option value="351">🇵🇹 +351</option>
+        <option value="32">🇧🇪 +32</option>
+        <option value="41">🇨🇭 +41</option>
+        <option value="43">🇦🇹 +43</option>
+        <option value="31">🇳🇱 +31</option>
+        <option value="48">🇵🇱 +48</option>
+        <option value="55">🇧🇷 +55</option>
+        <option value="52">🇲🇽 +52</option>
+        <option value="54">🇦🇷 +54</option>
+        <option value="91">🇮🇳 +91</option>
+        <option value="86">🇨🇳 +86</option>
+        <option value="81">🇯🇵 +81</option>
+        <option value="7">🇷🇺 +7</option>
+        <option value="90">🇹🇷 +90</option>
+        <option value="30">🇬🇷 +30</option>
+      </select>
+      <input type="tel" id="phone" placeholder="320 123 4567" inputmode="numeric">
+    </div>
+
+    <div style="margin-top: 14px;">
+      <div class="field-label">Messaggio iniziale <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#aaa">(opzionale)</span></div>
+      <textarea id="msg" placeholder="Ciao! Ti scrivo perché…"></textarea>
+    </div>
+
+    <div class="error" id="error">Inserisci un numero valido.</div>
+
+    <button class="btn" onclick="openWA()" style="margin-top: 14px;">
+      <svg viewBox="0 0 28 28" fill="none">
+        <path d="M14 3C7.92 3 3 7.92 3 14c0 2.08.57 4.02 1.56 5.68L3 25l5.52-1.53A10.96 10.96 0 0 0 14 25c6.08 0 11-4.92 11-11S20.08 3 14 3zm5.5 15.3c-.26.72-1.5 1.38-2.06 1.46-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.02-1.3-5-4.34-5.15-4.54-.15-.2-1.18-1.57-1.18-3s.74-2.13 1.02-2.42c.27-.29.58-.36.77-.36.2 0 .39.01.56.02.18.01.43-.07.67.52.26.6.88 2.17.96 2.33.08.16.13.34.03.55-.1.21-.16.34-.31.52-.16.18-.33.41-.47.55-.16.15-.32.32-.14.62.18.3.8 1.33 1.72 2.16 1.18 1.05 2.18 1.38 2.48 1.54.3.15.48.13.66-.08.18-.21.77-.9.98-1.21.21-.31.42-.26.7-.16.28.1 1.8.85 2.1 1.01.3.15.5.22.58.35.07.12.07.72-.2 1.44z" fill="white"/>
+      </svg>
+      Apri chat in WhatsApp
+    </button>
+  </div>
+
+  <div id="historySection" style="display:none;">
+    <div class="section-title">Recenti</div>
+    <div id="historyList"></div>
+  </div>
+
+</div>
+
+<div class="footer">Nessun dato inviato a server esterni · funziona offline</div>
+
+<script>
+// PWA install
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById('installBanner').style.display = 'none';
+  });
+}
+
+// Service Worker inline
+if ('serviceWorker' in navigator) {
+  const swCode = `
+self.addEventListener('install', e => self.skipWaiting());
+self.addEventListener('activate', e => clients.claim());
+self.addEventListener('fetch', e => {
+  if (e.request.mode === 'navigate') {
+    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
+  }
+});`;
+  const swBlob = new Blob([swCode], {type: 'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+}
+
+// History
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem('wa_history') || '[]'); } catch { return []; }
+}
+function saveHistory(num) {
+  let h = getHistory().filter(x => x !== num);
+  h.unshift(num);
+  localStorage.setItem('wa_history', JSON.stringify(h.slice(0, 10)));
+  renderHistory();
+}
+function renderHistory() {
+  const h = getHistory();
+  const sec = document.getElementById('historySection');
+  const list = document.getElementById('historyList');
+  if (!h.length) { sec.style.display = 'none'; return; }
+  sec.style.display = 'block';
+  list.innerHTML = h.map(n => `
+    <div class="history-item" onclick="useHistory('${n}')">
+      <span class="history-num">+${n}</span>
+      <div style="display:flex;align-items:center;gap:4px">
+        <span class="history-arrow">›</span>
+        <span class="history-del" onclick="delHistory(event,'${n}')">×</span>
+      </div>
+    </div>`).join('');
+}
+function useHistory(n) {
+  const m = n.match(/^(\d{1,4})(\d{6,15})$/);
+  if (m) {
+    document.getElementById('prefix').value = m[1];
+    document.getElementById('phone').value = m[2];
+  }
+}
+function delHistory(e, n) {
+  e.stopPropagation();
+  localStorage.setItem('wa_history', JSON.stringify(getHistory().filter(x => x !== n)));
+  renderHistory();
+}
+
+// Main action
+function openWA() {
+  const prefix = document.getElementById('prefix').value.trim();
+  let phone = document.getElementById('phone').value.trim().replace(/[\s\-()+.]/g, '');
+  const msg = document.getElementById('msg').value.trim();
+  const err = document.getElementById('error');
+  if (!phone || !/^\d{6,15}$/.test(phone)) {
+    err.style.display = 'block'; return;
+  }
+  err.style.display = 'none';
+  const full = prefix + phone;
+  saveHistory(full);
+  let url = 'https://wa.me/' + full;
+  if (msg) url += '?text=' + encodeURIComponent(msg);
+  window.location.href = url;
+}
+document.getElementById('phone').addEventListener('keydown', e => { if (e.key === 'Enter') openWA(); });
+renderHistory();
+</script>
+</body>
+</html>
